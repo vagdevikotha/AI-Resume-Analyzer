@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>AI Resume Analyzer</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/">Analyze Again</a>
+        </nav>
+    </header>
+
+    <main class="result-container">
+
+        <div class="result-heading">
+            <h1>Resume Analysis Report</h1>
+            <p>Your resume analysis has been completed successfully!</p>
+        </div>
+
+        <!-- Predicted Job Role -->
+        <section class="result-card">
+            <h2>Predicted Job Role</h2>
+            <h3>{{ best_role }}</h3>
+            <p>Best matching job profile based on your resume.</p>
+        </section>
+
+        <!-- Scores -->
+        <section class="score-section">
+
+            <div class="score-card">
+                <h2>Resume Similarity</h2>
+                <div class="score-number">{{ score }}%</div>
+                <p>Job description similarity</p>
+            </div>
+
+            <div class="score-card">
+                <h2>Skill Match</h2>
+                <div class="score-number">{{ skill_percentage }}%</div>
+
+                <!-- Step 26: Progress Bar -->
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         data-progress="{{ skill_percentage }}">
+                    </div>
+                </div>
+
+                <!-- Step 32: Skill Counts -->
+                <p>Matched Skills: {{ matched_skills|length }}</p>
+
+                <p>Missing Skills: {{ missing_skills|length }}</p>
+
+                <p>
+                    Total Required Skills:
+                    {{ matched_skills|length + missing_skills|length }}
+                </p>
+
+                <p>Required skills matched</p>
+            </div>
+
+        </section>
+
+        <!-- Step 27: Top 3 Job Roles -->
+        <section class="result-card">
+            <h2>Top 3 Recommended Job Roles</h2>
+
+            <ol>
+                {% for job in top_roles %}
+                    <li>
+                        <strong>{{ job.role }}</strong>
+                        — {{ job.score }}% similarity
+                    </li>
+                {% endfor %}
+            </ol>
+        </section>
+
+        <!-- Step 33.2: Matched Skills -->
+        <section class="result-card">
+
+            <h2>Matched Skills</h2>
+
+            <p>Skills already identified in your resume.</p>
+
+            <div class="skills-container">
+                {% for skill in matched_skills %}
+                    <span class="skill-tag matched">{{ skill }}</span>
+                {% else %}
+                    <p>No matched skills found.</p>
+                {% endfor %}
+            </div>
+
+        </section>
+
+        <!-- Step 33.3: Missing Skills -->
+        <section class="result-card">
+
+            <h2>Missing Skills</h2>
+
+            <p>Skills you can learn to improve your profile.</p>
+
+            <div class="skills-container">
+                {% for skill in missing_skills %}
+                    <span class="skill-tag missing">{{ skill }}</span>
+                {% else %}
+                    <p>No missing skills found.</p>
+                {% endfor %}
+            </div>
+
+        </section>
+
+        <!-- Step 29: Learning Recommendations -->
+        <section class="result-card">
+
+            <h2>Recommended Learning</h2>
+
+            {% if recommendations %}
+
+                {% for item in recommendations %}
+
+                    <div class="recommendation-item">
+
+                        <h3>{{ item.skill }}</h3>
+
+                        <p>{{ item.suggestion }}</p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>Excellent! You have all the required skills.</p>
+
+            {% endif %}
+
+        </section>
+
+        <div class="action-section">
+            <a href="/" class="back-button">
+                Analyze Another Resume
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>AI-Based Resume Analyzer and Skill Gap Predictor</p>
+    </footer>
+
+    <!-- Progress Bar JavaScript -->
+    <script>
+        const bar = document.querySelector(".progress-fill");
+        const percent = Number(bar.dataset.progress) || 0;
+        bar.style.width = Math.max(0, Math.min(100, percent)) + "%";
+    </script>
+
+</body>
+</html>
+            

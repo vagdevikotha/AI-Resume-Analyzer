@@ -1,0 +1,13 @@
+
+.venv/
+__pycache__/
+*.pyc
+uploads/
+large_test.pdf
+empty.pdf
+password_test.pdf
+corrupted.pdf
+create_large_pdf.py
+create_empty_pdf.py
+create_password_pdf.py
+.env

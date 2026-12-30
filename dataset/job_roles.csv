@@ -1,0 +1,7 @@
+
+Job_Role,Required_Skills,Job_Description
+Python Developer,"Python, SQL, Flask, Pandas, NumPy, Machine Learning","Develop applications using Python programming, databases, Flask frameworks, data processing and basic machine learning."
+Java Developer,"Java, SQL, OOP, Spring Boot, Data Structures","Develop software applications using Java, object oriented programming, database management, data structures and Spring Boot."
+Data Analyst,"Python, SQL, Excel, Power BI, Pandas, Statistics","Analyze datasets using Python, SQL, Excel, statistics and Power BI to generate reports and useful business insights."
+Web Developer,"HTML, CSS, JavaScript, React, Flask","Build responsive websites and web applications using HTML, CSS, JavaScript, React and backend technologies."
+Machine Learning Engineer,"Python, Machine Learning, Deep Learning, NumPy, Pandas, Scikit-learn","Build machine learning models using Python, data preprocessing, deep learning, NumPy, Pandas and Scikit-learn."
